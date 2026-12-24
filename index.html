@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play Blow The Cover</title>
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:#141c33;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+h1{color:#ffd43b;margin:0;font-size:2.2rem}#code{font-size:3rem;font-weight:800;letter-spacing:.3em;margin-left:.3em}
+a{background:#2fbf5f;color:#fff;text-decoration:none;font-weight:800;font-size:1.5rem;padding:18px 48px;border-radius:14px}p{margin:0;color:#b8c2dc}</style></head>
+<body><h1>BLOW THE COVER</h1><p>Your friend wants to play against you</p><div id="code"></div><a id="open" href="#">PLAY</a>
+<p>Nothing happens? Open the game, tap PVP, then ENTER CODE.</p>
+<script>
+const c=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^2-9A-Z]/g,'').slice(0,5);
+document.getElementById('code').textContent=c;
+document.getElementById('open').href='intent://join/'+c+'#Intent;scheme=blowthecover;package=com.btc.blowthecover;end';
+</script></body></html>
