@@ -17,10 +17,15 @@ const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
 const c=(q.get('c')||'').toUpperCase().replace(/[^2-9A-Z]/g,'').slice(0,5),android=/Android/i.test(navigator.userAgent);
 $('code').textContent=c;$('small').href=GAME;
 if(!c){$('who').textContent='A squad tactics game for your phone';$('code').hidden=$('open').hidden=true;$('small').className='b';$('small').textContent='DOWNLOAD';}
-// Not installed: Android comes back here with get=1, and the download starts.
+// Not installed: Android comes back here with get=1, and the download starts. No package name in the link, or phones look in the Play Store.
 const back=location.origin+location.pathname+'?c='+c+'&get=1';
-$('open').href='intent://join/'+c+'#Intent;scheme=blowthecover;package=com.btc.blowthecover;S.browser_fallback_url='+encodeURIComponent(back)+';end';
-$('small').addEventListener('click',()=>{$('get').hidden=false;});
+$('open').href='intent://join/'+c+'#Intent;scheme=blowthecover;S.browser_fallback_url='+encodeURIComponent(back)+';end';
+const offer=()=>{$('get').hidden=false;$('small').className='b';$('small').textContent='DOWNLOAD (195 MB)';};
+$('small').addEventListener('click',offer);
+// Browsers that ignore the way back: still looking at this page after a moment means the game did not open.
+let left=false;for(const e of ['blur','pagehide'])addEventListener(e,()=>{left=true;});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)left=true;});
+$('open').addEventListener('click',()=>{left=false;setTimeout(()=>{if(!left&&!document.hidden){offer();location.href=GAME;}},2500);});
 if(!android){$('open').hidden=true;$('note').textContent='Open this link on an Android phone, or type the code in the game: PVP, then ENTER CODE';}
-else if(q.has('get')){$('get').hidden=false;history.replaceState(null,'','?c='+c);setTimeout(()=>{location.href=GAME;},600);}
+else if(q.has('get')){offer();history.replaceState(null,'','?c='+c);setTimeout(()=>{location.href=GAME;},600);}
 </script></body></html>
